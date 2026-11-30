@@ -45,6 +45,7 @@ Estos problemas aparecieron durante el desarrollo asistido. Los errores de códi
 - Una validación permitía enviar `lessons` vacío, aunque la columna no lo admite. Habría causado un error 500. Se corrigió la regla.
 - Un número de clases muy grande o una descripción muy larga pasaban la validación y causaban un error 500 en MariaDB. Las pruebas con SQLite no lo detectaban. Se agregaron límites máximos y una prueba.
 - El seeder base de Laravel usa `WithoutModelEvents`, que habría desactivado el cálculo automático del precio. Se quitó al generar los datos de ejemplo.
+- La regla de cursos inactivos solo se revisaba al crear, así que una inscripción cancelada se podía reactivar en un curso cerrado. Se agregó la validación al actualizar y una prueba.
 - En la etapa 4, el asistente hizo el commit y lo intentó subir antes de que revisáramos el código. Desde entonces los commits los hacemos nosotros.
 
 ✏️ COMPLETAR: otros problemas que hayan encontrado al revisar.

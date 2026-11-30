@@ -132,6 +132,23 @@ class ApiTest extends TestCase
         $this->assertDatabaseCount('enrollments', 0);
     }
 
+    public function test_enrollment_cannot_be_reactivated_on_inactive_course(): void
+    {
+        $course = $this->course();
+        $id = $this->postJson('/api/enrollments', ['user_id' => $this->student()->id, 'course_id' => $course->id])->json('id');
+        $course->update(['is_active' => false]);
+
+        $this->patchJson("/api/enrollments/$id", ['status' => 'activa'])->assertOk();
+        $this->patchJson("/api/enrollments/$id", ['status' => 'cancelada'])->assertOk();
+        $this->patchJson("/api/enrollments/$id", ['status' => 'activa'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('status');
+        $this->assertDatabaseHas('enrollments', ['id' => $id, 'status' => 'cancelada']);
+
+        $course->update(['is_active' => true]);
+        $this->patchJson("/api/enrollments/$id", ['status' => 'activa'])->assertOk();
+    }
+
     public function test_user_crud_hides_password(): void
     {
         $data = ['name' => 'Ana', 'email' => 'ana@example.com', 'password' => 'password123'];

@@ -51,7 +51,7 @@ Las claves foráneas `course_id` y `user_id` usan borrado en cascada. La tabla `
 ## Reglas de negocio
 
 1. **Sin inscripciones duplicadas:** un estudiante no puede inscribirse dos veces en el mismo curso (`422`). Esto incluye inscripciones canceladas: para retomarlas se cambia su estado o se eliminan.
-2. **Cursos inactivos:** no aceptan nuevas inscripciones (`422`).
+2. **Cursos inactivos:** no aceptan nuevas inscripciones ni permiten reactivar las canceladas o completadas (`422`).
 3. **Precio automático:** `price_paid` se copia del precio del curso al inscribirse. El valor que envíe el cliente se ignora.
 4. **Protección de cursos:** un curso con inscripciones activas no se puede eliminar (`409`).
 

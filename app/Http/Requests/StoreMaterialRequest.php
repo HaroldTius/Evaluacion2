@@ -14,7 +14,7 @@ class StoreMaterialRequest extends ApiFormRequest
             'title' => ['required', 'string', 'max:150'],
             'type' => ['sometimes', 'string', Rule::in(Material::TYPES)],
             'file_url' => ['required', 'url', 'max:255'],
-            'description' => ['nullable', 'string'],
+            'description' => ['nullable', 'string', 'max:5000'],
         ];
     }
 }

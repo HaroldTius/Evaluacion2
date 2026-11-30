@@ -14,7 +14,7 @@ class UpdateMaterialRequest extends ApiFormRequest
             'title' => ['sometimes', 'required', 'string', 'max:150'],
             'type' => ['sometimes', 'string', Rule::in(Material::TYPES)],
             'file_url' => ['sometimes', 'required', 'url', 'max:255'],
-            'description' => ['nullable', 'string'],
+            'description' => ['nullable', 'string', 'max:5000'],
         ];
     }
 }

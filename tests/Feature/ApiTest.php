@@ -61,6 +61,17 @@ class ApiTest extends TestCase
             ->assertJsonValidationErrors('lessons');
     }
 
+    public function test_oversized_values_are_rejected(): void
+    {
+        $this->postJson('/api/courses', ['title' => 'Redes', 'category' => 'Informática', 'price' => 1, 'lessons' => 99999999999, 'description' => str_repeat('a', 5001)])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['lessons', 'description']);
+
+        $this->postJson('/api/materials', ['course_id' => $this->course()->id, 'title' => 'Guía', 'file_url' => 'https://example.com/a.pdf', 'description' => str_repeat('a', 5001)])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('description');
+    }
+
     public function test_errors_are_json_without_accept_header(): void
     {
         $this->post('/api/courses', [])->assertUnprocessable()->assertJsonStructure(['errors']);

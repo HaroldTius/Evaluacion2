@@ -9,10 +9,10 @@ class UpdateCourseRequest extends ApiFormRequest
         return [
             'title' => ['sometimes', 'required', 'string', 'max:150'],
             'category' => ['sometimes', 'required', 'string', 'max:100'],
-            'description' => ['nullable', 'string'],
+            'description' => ['nullable', 'string', 'max:5000'],
             'price' => ['sometimes', 'required', 'numeric', 'min:0', 'max:99999999.99'],
             'duration' => ['nullable', 'string', 'max:50'],
-            'lessons' => ['sometimes', 'integer', 'min:0'],
+            'lessons' => ['sometimes', 'integer', 'min:0', 'max:1000'],
             'image' => ['nullable', 'string', 'max:255'],
             'is_active' => ['sometimes', 'boolean'],
         ];

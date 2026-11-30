@@ -10,6 +10,8 @@ class Enrollment extends Model
 {
     use HasFactory;
 
+    public const STATUSES = ['activa', 'completada', 'cancelada'];
+
     protected $fillable = [
         'user_id',
         'course_id',
@@ -24,6 +26,15 @@ class Enrollment extends Model
             'price_paid' => 'decimal:2',
             'enrolled_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Enrollment $enrollment) {
+            $enrollment->price_paid = $enrollment->course->price;
+            $enrollment->status ??= 'activa';
+            $enrollment->enrolled_at ??= now();
+        });
     }
 
     public function user(): BelongsTo

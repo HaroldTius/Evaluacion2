@@ -10,6 +10,8 @@ class Material extends Model
 {
     use HasFactory;
 
+    public const TYPES = ['pdf', 'guia', 'certamen', 'apunte', 'video', 'enlace'];
+
     protected $fillable = [
         'course_id',
         'title',

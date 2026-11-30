@@ -12,7 +12,7 @@ class StoreCourseRequest extends ApiFormRequest
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
             'duration' => ['nullable', 'string', 'max:50'],
-            'lessons' => ['nullable', 'integer', 'min:0'],
+            'lessons' => ['sometimes', 'integer', 'min:0'],
             'image' => ['nullable', 'string', 'max:255'],
             'is_active' => ['sometimes', 'boolean'],
         ];

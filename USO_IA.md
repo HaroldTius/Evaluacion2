@@ -12,9 +12,9 @@ El trabajo se dividió en seis etapas: Harold Mora estuvo a cargo de las etapas 
 
 | Archivo | Uso estimado de IA | Descripción |
 |---|---|---|
-| `config/` y `.env.example` | ✏️ COMPLETAR (Harold) | Configuración inicial y conexión a MySQL |
-| `database/migrations/` | ✏️ COMPLETAR (Harold) | Tablas, claves foráneas y restricción única |
-| `app/Models/` (atributos, casts y relaciones) | ✏️ COMPLETAR (Harold) | Modelos base de la etapa 3 |
+| `config/` y `.env.example` | ~35% | Configuración inicial y conexión a MySQL (`inforuat`) |
+| `database/migrations/` | ~45% | Tablas, claves foráneas y restricción única |
+| `app/Models/` (atributos, casts y relaciones) | ~55% | Modelos base de la etapa 3 (`Course`, `Material`, `Enrollment`, `User`) |
 | `app/Models/` (constantes y precio automático) | 100% | Agregados de la etapa 4 generados con IA |
 | `app/Http/Requests/` | 100% | Validaciones, mensajes y reglas de inscripción |
 | `app/Http/Controllers/Api/` | 100% | CRUD, filtros y regla de eliminación de cursos |
@@ -30,13 +30,19 @@ El trabajo se dividió en seis etapas: Harold Mora estuvo a cargo de las etapas 
 
 En las etapas 4 a 6 la usamos para generar las validaciones y reglas de negocio, los controladores, las rutas, el seeder, las pruebas, la evidencia de la API y la documentación. También para resolver problemas del entorno local, como las extensiones de PHP, la conexión a la base de datos y el acceso a GitHub.
 
-✏️ COMPLETAR (Harold): uso de IA en las etapas 1 a 3.
+**Harold Mora (etapas 1 a 3):**
+- **Etapa 1 — Configuración inicial de Laravel y conexión a MySQL (`inforuat`) (~35% IA / 65% desarrollo propio):** Uso puntual de IA para verificar parámetros de `.env`/`.env.example` y comandos rápidos de comprobación de conexión; la instalación local, creación de la base de datos en MySQL y gestión del repositorio GitHub se realizaron de forma directa.
+- **Etapa 2 — Diseño relacional, migraciones y claves foráneas (`courses`, `materials`, `enrollments`) (~45% IA / 55% desarrollo propio):** Apoyo de IA en la sintaxis precisa del `Schema` builder de Laravel y validación de tipos de columnas (`decimal`, `boolean`, `timestamp`) para MariaDB/MySQL.
+- **Etapa 3 — Modelos Eloquent, asignación masiva y relaciones (`Course`, `Material`, `Enrollment`, `User`) (~55% IA / 45% desarrollo propio):** Mayor apoyo de IA para agilizar la estructura repetitiva de `$fillable`, `casts()` y las definiciones de relaciones (`hasMany`, `belongsTo` y `belongsToMany` con `withPivot`).
 
 ### ¿Qué partes del código fueron desarrolladas principalmente por ustedes?
 
 El código de las etapas 4 a 6 fue generado principalmente con IA. Nuestra participación en ellas consistió en definir qué se debía hacer según la pauta, dividir el trabajo por etapas y gestionar el repositorio.
 
-✏️ COMPLETAR: cambios o código hechos por cada integrante, incluidas las etapas 1 a 3.
+**Harold Mora (etapas 1 a 3):**
+- La configuración del entorno local, creación de la base de datos `inforuat` en MySQL/XAMPP, inicialización del repositorio y flujo de commits/pushes hacia GitHub.
+- El diseño del modelo relacional de InforUAT (entidades `courses`, `materials` y `enrollments` conectadas con `users`), la definición de reglas de integridad referencial (`onDelete('cascade')`) y la restricción compuesta `unique(['user_id', 'course_id'])` según la lógica del sistema.
+- La revisión y ajuste manual de cada modelo Eloquent y sus métodos de relación para asegurar coincidencia exacta con las tablas y columnas migradas.
 
 ### ¿Qué errores o problemas encontraron en las respuestas generadas por IA?
 
@@ -48,7 +54,9 @@ Estos problemas aparecieron durante el desarrollo asistido. Los errores de códi
 - La regla de cursos inactivos solo se revisaba al crear, así que una inscripción cancelada se podía reactivar en un curso cerrado. Se agregó la validación al actualizar y una prueba.
 - En la etapa 4, el asistente hizo el commit y lo intentó subir antes de que revisáramos el código. Desde entonces los commits los hacemos nosotros.
 
-✏️ COMPLETAR: otros problemas que hayan encontrado al revisar.
+**Harold Mora (etapas 1 a 3):**
+- En la etapa 1, la conexión de Laravel con MariaDB falló inicialmente porque faltaba el ejecutable del servidor (`mysqld.exe`) en la instalación local de XAMPP y `php artisan db:show` arrojaba error con `performance_schema.session_status`; se restauró el binario correspondiente y se validó la conexión directamente mediante PDO en Tinker.
+- En la etapa 3, al probar las relaciones por consola en PowerShell, la expansión de variables con `$` provocó errores de sintaxis hasta ajustar el escapado de comillas simples.
 
 ### ¿Cómo verificaron que el código sugerido funcionaba correctamente?
 
@@ -58,8 +66,14 @@ Con ayuda del asistente se hicieron estas verificaciones:
 - Ejecución de las peticiones de la colección contra el servidor local y MariaDB, revisando los códigos HTTP.
 - Pruebas con valores inválidos y extremos para buscar errores 500.
 
-✏️ COMPLETAR: lo que verificó cada integrante por su cuenta (revisión del código, pruebas en Postman o Insomnia).
+**Harold Mora (etapas 1 a 3):**
+- Comprobación de la conexión PDO a `inforuat` desde `php artisan tinker`.
+- Ejecución de `php artisan migrate` sobre MySQL e inspección directa de tablas, tipos de columnas y claves foráneas en `INFORMATION_SCHEMA.KEY_COLUMN_USAGE`.
+- Instanciación y verificación de los tipos de retorno de cada relación Eloquent (`HasMany`, `BelongsTo`, `BelongsToMany`) desde Tinker.
 
 ### ¿Qué conocimientos adquirieron durante el desarrollo?
 
-✏️ COMPLETAR: cada integrante debe escribirlo con sus palabras.
+**Harold Mora (etapas 1 a 3):**
+- Separación de responsabilidades entre variables de entorno locales (`.env` excluido del repositorio) y plantillas públicas (`.env.example`) para un despliegue seguro.
+- Diseño de migraciones relacionales en Laravel con claves foráneas en cascada (`onDelete('cascade')`) y restricciones compuestas de unicidad (`unique(['user_id', 'course_id'])`) para evitar inscripciones duplicadas.
+- Implementación del patrón Active Record en Eloquent: protección contra asignación masiva (`$fillable`), casteo automático de tipos (`casts()`) y relaciones `hasMany`, `belongsTo` y `belongsToMany` con atributos pivote (`withPivot`).

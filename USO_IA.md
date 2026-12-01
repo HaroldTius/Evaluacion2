@@ -35,6 +35,9 @@ En las etapas 4 a 6 la usamos para generar las validaciones y reglas de negocio,
 - **Etapa 2 — Diseño relacional, migraciones y claves foráneas (`courses`, `materials`, `enrollments`) (~45% IA / 55% desarrollo propio):** Apoyo de IA en la sintaxis precisa del `Schema` builder de Laravel y validación de tipos de columnas (`decimal`, `boolean`, `timestamp`) para MariaDB/MySQL.
 - **Etapa 3 — Modelos Eloquent, asignación masiva y relaciones (`Course`, `Material`, `Enrollment`, `User`) (~55% IA / 45% desarrollo propio):** Mayor apoyo de IA para agilizar la estructura repetitiva de `$fillable`, `casts()` y las definiciones de relaciones (`hasMany`, `belongsTo` y `belongsToMany` con `withPivot`).
 
+**Jomni Ruiz (etapas 4 a 6):**
+- Hice preguntas a la IA para entender el funcionamiento del proyecto y sus bloques de código, y le pedí actividades para poner a prueba lo que iba aprendiendo. Al estudiar el borrado en cascada, cuestioné qué pasaría con las inscripciones y detecté el riesgo de perder el historial; la IA lo confirmó.
+
 ### ¿Qué partes del código fueron desarrolladas principalmente por ustedes?
 
 El código de las etapas 4 a 6 fue generado principalmente con IA. Nuestra participación en ellas consistió en definir qué se debía hacer según la pauta, dividir el trabajo por etapas y gestionar el repositorio.
@@ -58,6 +61,8 @@ Estos problemas aparecieron durante el desarrollo asistido. Los errores de códi
 - En la etapa 1, la conexión de Laravel con MariaDB falló inicialmente porque faltaba el ejecutable del servidor (`mysqld.exe`) en la instalación local de XAMPP y `php artisan db:show` arrojaba error con `performance_schema.session_status`; se restauró el binario correspondiente y se validó la conexión directamente mediante PDO en Tinker.
 - En la etapa 3, al probar las relaciones por consola en PowerShell, la expansión de variables con `$` provocó errores de sintaxis hasta ajustar el escapado de comillas simples.
 
+**Jomni Ruiz:** Estudiando el borrado en cascada me di cuenta de que, al eliminar un curso sin inscripciones activas, también se perdían las completadas y canceladas. Lo documentamos como limitación; una mejora sería impedir borrar cursos con cualquier inscripción."
+
 ### ¿Cómo verificaron que el código sugerido funcionaba correctamente?
 
 Con ayuda del asistente se hicieron estas verificaciones:
@@ -77,3 +82,10 @@ Con ayuda del asistente se hicieron estas verificaciones:
 - Separación de responsabilidades entre variables de entorno locales (`.env` excluido del repositorio) y plantillas públicas (`.env.example`) para un despliegue seguro.
 - Diseño de migraciones relacionales en Laravel con claves foráneas en cascada (`onDelete('cascade')`) y restricciones compuestas de unicidad (`unique(['user_id', 'course_id'])`) para evitar inscripciones duplicadas.
 - Implementación del patrón Active Record en Eloquent: protección contra asignación masiva (`$fillable`), casteo automático de tipos (`casts()`) y relaciones `hasMany`, `belongsTo` y `belongsToMany` con atributos pivote (`withPivot`).
+
+**Jomni Ruiz (etapas 4 a 6):**
+- Aprendí a distinguir los métodos HTTP: GET para consultar, POST para crear, PATCH para modificar y DELETE para eliminar.
+- Entendí mejor los códigos de éxito y de error: 404 indica que no se encontró lo solicitado, 405 que el método no está permitido en esa ruta, 409 que hay un conflicto con la situación actual y 422 que los datos fueron rechazados.
+- Entendí que el back-end de InforUAT gestiona cursos, materiales, estudiantes e inscripciones, valida los datos y aplica reglas, como impedir inscripciones duplicadas o en cursos inactivos.
+- Aprendí que las migraciones definen la estructura de las tablas y que las claves foráneas relacionan registros. Por ejemplo, un material con `course_id = 2` pertenece al curso con id 2. También entendí que el borrado en cascada puede eliminar registros relacionados.
+- Todavía necesito practicar las migraciones y seguir estudiando los temas que faltan.
